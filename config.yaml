@@ -1,0 +1,52 @@
+app:
+  debug: false
+  name: Emotion Detection App
+  version: 1.0.0
+camera:
+  device_id: 0
+  fps: 30
+  height: 480
+  width: 640
+data_paths:
+  input: data/input
+  models: models
+  output: data/output
+  samples: data/samples
+detection:
+  face_cascade_path: haarcascade_frontalface_default.xml
+  max_faces: 10
+  min_neighbors: 5
+  min_size:
+  - 30
+  - 30
+  scale_factor: 1.1
+emotion:
+  backend: opencv
+  confidence_threshold: 0.5
+  emotions:
+  - angry
+  - disgust
+  - fear
+  - happy
+  - sad
+  - surprise
+  - neutral
+  model: Emotion
+gui:
+  auto_save_results: true
+  theme: dark
+  window_size:
+  - 1200
+  - 800
+logging:
+  backup_count: 5
+  file: emotion_detection.log
+  level: INFO
+  max_size: 10485760
+processing:
+  batch_size: 10
+  cache_results: true
+  max_workers: 4
+  output_formats:
+  - json
+  - csv
